@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grabbit. — Ofisdə nahar araşdırması</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Poppins:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js"></script>
+<style>
+  :root{--graphite:#33363B;--soft:#F4F4F2;--paper:#FBFBFA;--coral:#E15A38;--coral-press:#C8492B;--ink-mute:#8B9097;--ink-faint:#B4B8BC;--line:#E3E3E0;color-scheme:light;}
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;}
+  body{background:var(--soft);color:var(--graphite);font-family:"DM Mono",ui-monospace,Menlo,monospace;font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1120px;margin:0 auto;padding:30px 22px 70px;}
+  .head{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px;}
+  .row-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;}
+  .wordmark{font-family:"Poppins",sans-serif;font-weight:500;font-size:22px;letter-spacing:-0.4px;} .wordmark .dot{color:var(--coral);}
+  .eyebrow{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-mute);margin:16px 0 6px;}
+  h1.title{font-size:24px;font-weight:500;letter-spacing:-0.5px;margin:0 0 6px;line-height:1.2;}
+  .lede{font-size:13px;color:var(--ink-mute);max-width:640px;margin:0;}
+  .refresh button{font-family:inherit;font-size:11px;letter-spacing:0.5px;text-transform:uppercase;color:var(--graphite);background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer;}
+  .refresh button:hover{border-color:var(--coral);color:var(--coral-press);}
+  .stamp{font-size:11px;color:var(--ink-faint);margin-top:12px;letter-spacing:0.3px;}
+  .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--coral);margin-right:6px;vertical-align:middle;}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:26px 0;}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 16px;}
+  .kpi .k-label{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-mute);margin-bottom:10px;min-height:24px;}
+  .kpi .k-val{font-size:27px;font-weight:500;letter-spacing:-0.6px;line-height:1;} .kpi .k-val.accent{color:var(--coral);} .kpi .k-val.sm{font-size:15px;line-height:1.25;}
+  .kpi .k-foot{font-size:10px;color:var(--ink-faint);margin-top:7px;letter-spacing:0.3px;}
+  .signal{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:12px;padding:16px 18px;margin:0 0 26px;}
+  .signal .s-tag{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--coral);margin-bottom:6px;} .signal p{margin:0;font-size:13px;}
+  .sec-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-mute);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 17px 17px;}
+  .card h3{margin:0 0 2px;font-size:13.5px;font-weight:500;letter-spacing:-0.2px;} .card .desc{margin:0 0 12px;font-size:10.5px;color:var(--ink-faint);letter-spacing:0.2px;}
+  .chart-box{position:relative;height:250px;} .chart-box.tall{height:300px;}
+  .insights{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;} .panel h4{margin:0 0 12px;font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+  .finding{display:flex;gap:11px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px;} .finding:first-of-type{border-top:none;}
+  .finding .n{color:var(--coral);font-weight:500;flex:0 0 auto;width:16px;} .finding b{font-weight:500;} .finding .num{font-weight:500;}
+  .foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-faint);letter-spacing:0.2px;} .foot b{color:var(--ink-mute);font-weight:500;}
+  @media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr);}.grid,.insights{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="row-top">
+      <div>
+        <div class="wordmark">grabbit<span class="dot">.</span></div>
+        <div class="eyebrow">Baku · office lunch validation</div>
+        <h1 class="title">Ofisdə nahar araşdırması</h1>
+        <p class="lede">Early demand read for an app-unlocked fridge of fresh, ready meals inside office buildings. Picked up in seconds — no queue, no delivery.</p>
+      </div>
+      <div class="refresh"><button id="reload">↻ Refresh</button></div>
+    </div>
+    <div class="stamp" id="stamp"><span class="live-dot"></span>Loading…</div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="signal" id="signal"></div>
+  <div class="sec-title">Demand &amp; pricing</div><div class="grid" id="grid-a"></div>
+  <div class="sec-title">What they want, what hurts today</div><div class="grid" id="grid-b"></div>
+  <div class="sec-title">Who answered</div><div class="grid" id="grid-c"></div>
+  <div class="sec-title">Read &amp; recommended moves</div>
+  <div class="insights">
+    <div class="panel"><h4>What the data says</h4><div id="findings"></div></div>
+    <div class="panel"><h4>Recommended moves</h4>
+      <div class="finding"><span class="n">1</span><div>Stock the fridge around the top handful of foods below — they carry most of stated demand. Keep treats, drinks, mezze and local as a thin edge.</div></div>
+      <div class="finding"><span class="n">2</span><div>Don't lead with a price. Lead with no delivery fee, no queue, and the corporate wallet. A bare number reads as expensive to this crowd.</div></div>
+      <div class="finding"><span class="n">3</span><div>Treat the subsidy as the unlock, not discounting. High interest doesn't override price sensitivity — the wallet closes it.</div></div>
+      <div class="finding"><span class="n">4</span><div>Aim at the cafe business lunch, not delivery. The wedge is speed and curated choice against a queue and a thin menu.</div></div>
+      <div class="finding"><span class="n">5</span><div>Read this as directional while the sample is small and skews young. Widen it — more women, more 30–45 — before locking pricing.</div></div>
+    </div>
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vS9vwWsJ-_Okvrq4lELUDJd6eUUR1oZlmyMdj85k3ejNehpdaXxuIx5wNPl8tuI7puirngySmq8AelW/pub?gid=345316523&single=true&output=csv";
+/* fallback snapshot · email-free · 19 responses through 7/14/2026 */
+const BAKED=[
+["7/13/2026 15:32","Evdən özümlə gətirirəm","12–18 ₼","Qiymət","Baha başa gəlir, Seçim azdır",4,"9–10 ₼","Kasalar (bowl — dənli, tərəvəzli, proteinli)","Marketinq / satış","1200–1800 ₼","Qadın","18-30"],
+["7/13/2026 15:41","Yaxınlıqdakı kafedə biznes lanç","5–8 ₼","Qiymət, Təzəlik və keyfiyyət","Sağlam deyil, Dad və keyfiyyət zəifdir",4,"6 ₼ və ya az","Sandviçlər, Şirniyyat, İçkilər (smuzi, soyuq qəhvə, təbii freş)","Marketinq / satış","800–1200 ₼","Kişi","18-30"],
+["7/13/2026 15:45","Yaxınlıqdakı kafedə biznes lanç","12–18 ₼","Qiymət, Dad","Baha başa gəlir, Seçim azdır",3,"7–8 ₼","Kasalar (bowl — dənli, tərəvəzli, proteinli), Məzə və qəlyanaltı qutuları","Marketinq / satış","1800–2500 ₼","Qadın","30-40"],
+["7/13/2026 15:56","Çatdırılma (Wolt / Bolt Food)","18 ₼-dən çox","Qiymət, Sürət","Baha başa gəlir, Çox vaxt aparır və ya növbə olur",4,"9–10 ₼","Kasalar (bowl — dənli, tərəvəzli, proteinli), Məzə və qəlyanaltı qutuları, İçkilər (smuzi, soyuq qəhvə, təbii freş)","Marketinq / satış","2500 ₼-dən çox","Kişi","18-30"],
+["7/13/2026 16:29","Yaxınlıqdakı kafedə biznes lanç","8–12 ₼","Təzəlik və keyfiyyət","Sağlam deyil",4,"9–10 ₼","Ət və protein qutuları (köftə, toyuq, kabab), Salatlar, Sandviçlər","Rəhbər / menecer","1200–1800 ₼","Kişi","30-40"],
+["7/13/2026 16:39","Çatdırılma (Wolt / Bolt Food)","8–12 ₼","Təzəlik və keyfiyyət, Sürət","Baha başa gəlir, Sağlam deyil",5,"6 ₼ və ya az","Kasalar (bowl — dənli, tərəvəzli, proteinli), Ət və protein qutuları (köftə, toyuq, kabab), Sandviçlər","Marketinq / satış","800–1200 ₼","Kişi","18-30"],
+["7/13/2026 17:14","Yaxınlıqdakı kafedə biznes lanç","12–18 ₼","Qiymət, Sürət","Baha başa gəlir, Çox vaxt aparır və ya növbə olur",3,"7–8 ₼","Salatlar, Sandviçlər","Dövlət sektoru","1800–2500 ₼","Kişi","18-30"],
+["7/13/2026 18:07","Çatdırılma (Wolt / Bolt Food)","8–12 ₼","Dad, Doyumluluq (porsiya)","Seçim azdır",3,"9–10 ₼","Ət və protein qutuları (köftə, toyuq, kabab)","Rəhbər / menecer","1200–1800 ₼","Kişi","18-30"],
+["7/13/2026 18:37","Çox vaxt naharı ötürürəm","18 ₼-dən çox","Qiymət, Sürət","Baha başa gəlir, Çox vaxt aparır və ya növbə olur",5,"6 ₼ və ya az","Kasalar (bowl — dənli, tərəvəzli, proteinli), Salatlar, Sandviçlər","Digər","800 ₼-dən az","Qadın","18-30"],
+["7/13/2026 18:39","Evdən özümlə gətirirəm","8–12 ₼","Qiymət, Sağlamlıq və tərkib","Çox vaxt aparır və ya növbə olur, Seçim azdır",5,"9–10 ₼","Kasalar (bowl — dənli, tərəvəzli, proteinli), Salatlar, Sandviçlər","Rəhbər / menecer","2500 ₼-dən çox","Kişi","30-40"],
+["7/13/2026 18:48","Evdən özümlə gətirirəm","8–12 ₼","Qiymət, Dad","Çox vaxt aparır və ya növbə olur",5,"9–10 ₼","Kasalar (bowl — dənli, tərəvəzli, proteinli), Ət və protein qutuları (köftə, toyuq, kabab), Sandviçlər","IT / texnologiya","800–1200 ₼","Kişi","18-30"],
+["7/13/2026 18:55","Yaxınlıqdakı kafedə biznes lanç","12–18 ₼","Qiymət, Sürət","Baha başa gəlir, Çox vaxt aparır və ya növbə olur",5,"6 ₼ və ya az","Kasalar (bowl — dənli, tərəvəzli, proteinli), Salatlar, Sandviçlər","Rəhbər / menecer","2500 ₼-dən çox","Kişi","18-30"],
+["7/13/2026 19:32","Yaxınlıqdakı kafedə biznes lanç","5–8 ₼","Sağlamlıq və tərkib, Doyumluluq (porsiya)","Baha başa gəlir, Seçim azdır",4,"6 ₼ və ya az","Ət və protein qutuları (köftə, toyuq, kabab), Şirniyyat","Rəhbər / menecer","1800–2500 ₼","Kişi","18-30"],
+["7/13/2026 19:41","Yaxınlıqdakı kafedə biznes lanç","18 ₼-dən çox","Sağlamlıq və tərkib","Baha başa gəlir",5,"9–10 ₼","Kasalar (bowl — dənli, tərəvəzli, proteinli), Salatlar, Yerli yeməklər (ləvəngi, lülə və s.)","Rəhbər / menecer","1200–1800 ₼","Kişi","18-30"],
+["7/13/2026 20:08","Ofis yeməkxanası / kantin","5 ₼-dən az","Təzəlik və keyfiyyət, Sağlamlıq və tərkib","Çox vaxt aparır və ya növbə olur",5,"6 ₼ və ya az","Kasalar (bowl — dənli, tərəvəzli, proteinli), Sandviçlər, Şirniyyat","Digər","800–1200 ₼","Qadın","18-30"],
+["7/13/2026 21:12","Evdən özümlə gətirirəm","5–8 ₼","Təzəlik və keyfiyyət, Doyumluluq (porsiya)","Seçim azdır",3,"6 ₼ və ya az","Ət və protein qutuları (köftə, toyuq, kabab), Salatlar, Sandviçlər","Digər","Demək istəmirəm","Kişi","18-30"],
+["7/14/2026 14:58","Yaxınlıqdakı kafedə biznes lanç","8–12 ₼","Təzəlik və keyfiyyət, Dad","Dad və keyfiyyət zəifdir, Kifayət qədər təzə deyil",5,"7–8 ₼","Ət və protein qutuları (köftə, toyuq, kabab), Salatlar","Rəhbər / menecer","1800–2500 ₼","Kişi","30-40"],
+["7/14/2026 15:21","Yaxınlıqdakı kafedə biznes lanç","8–12 ₼","Qiymət, Dad","Seçim azdır",3,"9–10 ₼","Ət və protein qutuları (köftə, toyuq, kabab)","Digər","800–1200 ₼","Kişi","18-30"],
+["7/14/2026 16:32","Çatdırılma (Wolt / Bolt Food)","8–12 ₼","Qiymət, Dad","Sağlam deyil, Seçim azdır",5,"9–10 ₼","Ət və protein qutuları (köftə, toyuq, kabab), Sandviçlər, İçkilər (smuzi, soyuq qəhvə, təbii freş)","Bank / maliyyə","Demək istəmirəm","Qadın","18-30"]
+];
+const COL={date:0,habit:1,spend:2,important:3,problem:4,interest:5,maxprice:6,foods:7,role:8,income:9,gender:10,age:11};
+const CORAL="#E15A38",RAMP=["#33363B","#4C5057","#666B72","#8B9097","#A7ABB0","#C4C7C9","#DBDBD9"],LINE="#E3E3E0",MUTE="#8B9097";
+if(window.Chart){Chart.defaults.font.family="'DM Mono',ui-monospace,Menlo,monospace";Chart.defaults.font.size=11;Chart.defaults.color=MUTE;}
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else{if(c==='"')q=true;else if(c===','){row.push(f);f="";}else if(c==='\n'){row.push(f);rows.push(row);row=[];f="";}else if(c==='\r'){}else f+=c;}}if(f.length||row.length){row.push(f);rows.push(row);}return rows;}
+function splitParen(s){const o=[];let d=0,c="";for(const ch of String(s)){if(ch==="(")d++;else if(ch===")")d=Math.max(0,d-1);if(ch===","&&d===0){o.push(c.trim());c="";}else c+=ch;}if(c.trim())o.push(c.trim());return o.filter(Boolean);}
+function tally(a){const m=new Map();a.forEach(k=>{if(k)m.set(k,(m.get(k)||0)+1);});return m;}
+function firstNum(s){const m=String(s).match(/\d[\d.,]*/);return m?parseFloat(m[0].replace(/[.,]/g,"")):null;}
+function ordRank(s){const n=firstNum(s);if(n===null)return 1e9;const b=/\baz\b/.test(s)?0:/çox/.test(s)?2:1;return n*10+b;}
+const SHORT={"Kasalar (bowl — dənli, tərəvəzli, proteinli)":"Kasalar / bowls","Ət və protein qutuları (köftə, toyuq, kabab)":"Protein qutuları","İçkilər (smuzi, soyuq qəhvə, təbii freş)":"İçkilər","Məzə və qəlyanaltı qutuları":"Məzə qutuları","Yerli yeməklər (ləvəngi, lülə və s.)":"Yerli yeməklər","Çatdırılma (Wolt / Bolt Food)":"Çatdırılma","Yaxınlıqdakı kafedə biznes lanç":"Kafedə biznes lanç","Evdən özümlə gətirirəm":"Evdən gətirir","Ofis yeməkxanası / kantin":"Ofis kantini","Çox vaxt naharı ötürürəm":"Naharı ötürür","Çox vaxt aparır və ya növbə olur":"Vaxt / növbə","Dad və keyfiyyət zəifdir":"Dad zəif","Kifayət qədər təzə deyil":"Təzə deyil","Sağlamlıq və tərkib":"Sağlamlıq","Təzəlik və keyfiyyət":"Təzəlik","Doyumluluq (porsiya)":"Doyumluluq","Marketinq / satış":"Marketinq / satış","Rəhbər / menecer":"Rəhbər / menecer","IT / texnologiya":"IT","Dövlət sektoru":"Dövlət","Bank / maliyyə":"Bank / maliyyə"};
+const sl=s=>SHORT[s]||s;
+let charts=[];
+function clearCharts(){charts.forEach(c=>c.destroy());charts=[];["grid-a","grid-b","grid-c"].forEach(id=>document.getElementById(id).innerHTML="");}
+function card(host,title,desc,tall){const el=document.createElement("div");el.className="card";el.innerHTML=`<h3>${title}</h3><p class="desc">${desc}</p><div class="chart-box${tall?' tall':''}"><canvas></canvas></div>`;document.getElementById(host).appendChild(el);return el.querySelector("canvas");}
+function bars(labels,data,horiz,peak){const pk=peak?data.indexOf(Math.max(...data)):-1;const bg=data.map((_,i)=>i===pk?CORAL:RAMP[1]);return {type:"bar",data:{labels,datasets:[{data,backgroundColor:bg,borderRadius:6,barPercentage:.8,categoryPercentage:.8}]},options:{indexAxis:horiz?"y":"x",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw} cavab`}}},scales:{x:{grid:{color:LINE,drawBorder:false},ticks:{precision:0,autoSkip:false}},y:{grid:{color:LINE,drawBorder:false},ticks:{precision:0,autoSkip:false}}}}};}
+function ring(labels,data){return {type:"doughnut",data:{labels,datasets:[{data,backgroundColor:RAMP,borderColor:"#FBFBFA",borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:"60%",plugins:{legend:{position:"right",labels:{padding:10,boxWidth:11,boxHeight:11}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}`}}}}};}
+function render(rows,mode){
+  const col=k=>rows.map(r=>r[COL[k]]||"");
+  const N=rows.length;
+  const intr=col("interest").map(v=>parseFloat(v)).filter(v=>!isNaN(v));
+  const avg=intr.reduce((a,b)=>a+b,0)/(intr.length||1);
+  const hi=intr.filter(v=>v>=4).length;
+  const multi=k=>{const a=[];col(k).forEach(v=>splitParen(v).forEach(x=>a.push(x)));return a;};
+  const foods=multi("foods"),foodT=[...tally(foods)].sort((a,b)=>b[1]-a[1]);
+  const impT=[...tally(multi("important"))].sort((a,b)=>b[1]-a[1]);
+  const probT=[...tally(multi("problem"))].sort((a,b)=>b[1]-a[1]);
+  const priceFactor=tally(multi("important")).get("Qiymət")||0,expensive=tally(multi("problem")).get("Baha başa gəlir")||0;
+  const optionsPain=tally(multi("problem")).get("Seçim azdır")||0,queuePain=tally(multi("problem")).get("Çox vaxt aparır və ya növbə olur")||0;
+  const mp=tally(col("maxprice"));const w910=mp.get("9–10 ₼")||0,wle6=mp.get("6 ₼ və ya az")||0,w78=mp.get("7–8 ₼")||0;
+  const cafe=tally(col("habit")).get("Yaxınlıqdakı kafedə biznes lanç")||0,delivery=tally(col("habit")).get("Çatdırılma (Wolt / Bolt Food)")||0;
+  const top4=foodT.slice(0,4).reduce((s,x)=>s+x[1],0),top4share=foods.length?Math.round(top4/foods.length*100):0;
+  const avgOf=p=>{const v=rows.filter(p).map(r=>parseFloat(r[COL.interest])).filter(x=>!isNaN(x));return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;};
+  const le6Int=avgOf(r=>r[COL.maxprice]==="6 ₼ və ya az"),w910Int=avgOf(r=>r[COL.maxprice]==="9–10 ₼");
+  const topBand=[...mp].sort((a,b)=>ordRank(a[0])-ordRank(b[0])),topBandTop=[...mp].sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById("kpis").innerHTML=[
+   {l:"Cavablar · responses",v:N,f:mode},
+   {l:"Maraq · avg interest",v:avg.toFixed(1),a:1,f:"1–5 scale"},
+   {l:"Yüksək maraq · 4–5",v:Math.round(hi/(intr.length||1)*100)+"%",f:hi+" / "+intr.length},
+   {l:"Ödəməyə hazır · top band",v:topBandTop?topBandTop[0]:"—",f:topBandTop?topBandTop[1]+" nəfər":"",sm:1},
+   {l:"Top yemək · food",v:foodT[0]?sl(foodT[0][0]):"—",f:foodT[0]?foodT[0][1]+" nəfər":"",sm:1}
+  ].map(k=>`<div class="kpi"><div class="k-label">${k.l}</div><div class="k-val ${k.a?'accent':''} ${k.sm?'sm':''}">${k.v}</div><div class="k-foot">${k.f}</div></div>`).join("");
+  document.getElementById("signal").innerHTML=`<div class="s-tag">Pricing signal</div><p><b>The most interested people are the most price-sensitive.</b> The group that caps their comfortable daily price at 6 ₼ or less rates the idea <span style="color:${CORAL}">${le6Int.toFixed(1)}</span> / 5 — versus the 9–10 ₼ group at ${w910Int.toFixed(1)}. Enthusiasm won't carry a bare price. The corporate wallet, no delivery fee and speed are what close the gap.</p>`;
+  clearCharts();
+  charts.push(new Chart(card("grid-a","Interest score — 1 to 5","Bu ideya sizi nə qədər maraqlandırır? · peak in coral"),bars(["1","2","3","4","5"],[1,2,3,4,5].map(n=>intr.filter(v=>Math.round(v)===n).length),false,true)));
+  charts.push(new Chart(card("grid-a","Willing to pay — per lunch / day","Ən yüksək rahat gündəlik qiymət · directional AZN"),bars(topBand.map(x=>x[0]),topBand.map(x=>x[1]),false,true)));
+  (()=>{const t=[...tally(col("spend"))].sort((a,b)=>ordRank(a[0])-ordRank(b[0]));charts.push(new Chart(card("grid-a","What they spend on lunch today","Bir nahara adətən nə qədər xərcləyirsiniz?"),bars(t.map(x=>x[0]),t.map(x=>x[1]),false,false)));})();
+  (()=>{const t=[...tally(col("habit"))].sort((a,b)=>b[1]-a[1]);charts.push(new Chart(card("grid-a","How they solve lunch now","İş günlərində naharı adətən necə həll edirsiniz?"),bars(t.map(x=>sl(x[0])),t.map(x=>x[1]),true,false)));})();
+  charts.push(new Chart(card("grid-b","What matters most when choosing","Nahar seçərkən ən vacib · multi-select"),bars(impT.map(x=>sl(x[0])),impT.map(x=>x[1]),true,true)));
+  charts.push(new Chart(card("grid-b","Biggest pain with lunch today","Ən böyük problem · multi-select"),bars(probT.map(x=>sl(x[0])),probT.map(x=>x[1]),true,true)));
+  charts.push(new Chart(card("grid-b","Food types they'd buy","Soyuducudan hansı növləri alardınız? · multi-select",true),bars(foodT.map(x=>sl(x[0])),foodT.map(x=>x[1]),true,true)));
+  (()=>{const t=[...tally(col("role"))].sort((a,b)=>b[1]-a[1]);charts.push(new Chart(card("grid-b","Role / sector","Vəzifə / fəaliyyət sahəniz?",true),ring(t.map(x=>sl(x[0])),t.map(x=>x[1]))));})();
+  (()=>{const t=[...tally(col("income"))].sort((a,b)=>ordRank(a[0])-ordRank(b[0]));charts.push(new Chart(card("grid-c","Monthly income band","Aylıq gəlir aralığınız?"),bars(t.map(x=>x[0]),t.map(x=>x[1]),true,false)));})();
+  (()=>{const t=[...tally(col("age"))].sort((a,b)=>ordRank(a[0])-ordRank(b[0]));charts.push(new Chart(card("grid-c","Age","Yaş"),ring(t.map(x=>x[0]),t.map(x=>x[1]))));})();
+  (()=>{const t=[...tally(col("gender"))].sort((a,b)=>b[1]-a[1]);charts.push(new Chart(card("grid-c","Gender","Cinsiyyət"),ring(t.map(x=>x[0]),t.map(x=>x[1]))));})();
+  document.getElementById("findings").innerHTML=[
+   `<b>Strong pull.</b> <span class="num">${Math.round(hi/(intr.length||1)*100)}%</span> rate the idea 4–5 out of 5, average <span class="num">${avg.toFixed(1)}</span>.`,
+   `<b>Price rules the decision.</b> Top choice factor (<span class="num">${priceFactor}/${N}</span>) and top complaint today (<span class="num">${expensive}/${N}</span>).`,
+   `<b>Willingness splits.</b> ${w910} at 9–10 ₼/day, ${wle6} cap at ≤6 ₼, ${w78} at 7–8 ₼. Two audiences, not one.`,
+   `<b>Foods that carry demand:</b> ${foodT.slice(0,4).map(x=>sl(x[0])).join(", ")} — about <span class="num">${top4share}%</span> of all picks.`,
+   `<b>The rival is the building's cafe.</b> ${cafe}/${N} already buy a cafe business lunch; only ${delivery} use delivery.`,
+   `<b>Next pains after price:</b> too few options (${optionsPain}) and time / queue (${queuePain}) — both a curated fridge removes.`
+  ].map((t,i)=>`<div class="finding"><span class="n">${i+1}</span><div>${t}</div></div>`).join("");
+  document.getElementById("foot").innerHTML=`<b>Source:</b> Ofisdə Nahar — 2 dəqiqəlik Araşdırma (Google Form), email-free. <b>Sample:</b> ${N} responses, self-selected — directional, not representative. All prices in ₼ (AZN). Coral marks signal only.`;
+}
+async function load(){
+  document.getElementById("stamp").innerHTML=`<span class="live-dot"></span>Checking for live data…`;
+  try{
+    const res=await fetch(CSV_URL+"&_="+Date.now(),{cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    const rows=parseCSV(await res.text()).filter(r=>/^\d{1,2}\/\d{1,2}\/\d{4}/.test((r[0]||"").trim()));
+    if(!rows.length) throw new Error("empty feed");
+    render(rows,"live feed");
+    document.getElementById("stamp").innerHTML=`<span class="live-dot"></span>Live · ${rows.length} responses · updated ${new Date().toLocaleString()}`;
+  }catch(e){
+    render(BAKED,"saved snapshot");
+    document.getElementById("stamp").innerHTML=`<span class="live-dot" style="background:#B4B8BC"></span>Saved snapshot · ${BAKED.length} responses · through 7/14/2026 (live feed unavailable)`;
+  }
+}
+document.getElementById("reload").addEventListener("click",load);
+load();
+</script>
+</body>
+</html>
